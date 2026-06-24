@@ -90,6 +90,8 @@ following restrictions:
 #   endif
 #   undef _OISExport
 #   define _OISExport __attribute__((visibility("default")))
+#elif defined( __EMSCRIPTEN__ ) // WebAssembly (browser) — null input backend
+#	define OIS_EMSCRIPTEN_PLATFORM
 #else //Probably Linux
 #	define OIS_LINUX_PLATFORM
 #	include <unistd.h>

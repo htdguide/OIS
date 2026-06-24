@@ -71,7 +71,13 @@ set(ois_headers
 
 set(BUILD_SHARED_LIBS ${OIS_BUILD_SHARED_LIBS})
 
-if (UNIX AND NOT APPLE)
+if (EMSCRIPTEN)
+    # WebAssembly: no native input backend, build the null InputManager.
+    set(ois_source
+        ${ois_source}
+        "${CMAKE_CURRENT_SOURCE_DIR}/src/Emscripten/EmscriptenInputManager.cpp"
+    )
+elseif (UNIX AND NOT APPLE)
 
     find_package(X11 REQUIRED)
     include_directories(SYSTEM ${X11_INCLUDE_DIR})

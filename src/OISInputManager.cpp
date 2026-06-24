@@ -44,6 +44,8 @@ following restrictions:
 #include "iphone/iPhoneInputManager.h"
 #elif defined OIS_XBOX_PLATFORM
 #include "xbox/XBoxInputManager.h"
+#elif defined OIS_EMSCRIPTEN_PLATFORM
+#include "Emscripten/EmscriptenInputManager.h"
 #endif
 
 //Bring in extra controls
@@ -113,6 +115,8 @@ InputManager* InputManager::createInputSystem(ParamList& paramList)
 	im = new XBoxInputManager();
 #elif defined OIS_LINUX_PLATFORM
 	im = new LinuxInputManager();
+#elif defined OIS_EMSCRIPTEN_PLATFORM
+	im = new EmscriptenInputManager();
 #elif defined OIS_APPLE_PLATFORM
 	ParamList::iterator i = paramList.find("WINDOW");
 	if(i != paramList.end())
